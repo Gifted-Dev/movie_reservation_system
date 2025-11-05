@@ -1,8 +1,10 @@
 """The User and Role Model table"""
 
 # from datetime import datetime
+from datetime import datetime
 from typing import List, Optional
 
+from sqlalchemy import func as sa_func
 from sqlmodel import Field, Relationship, SQLModel
 
 
@@ -26,6 +28,9 @@ class User(SQLModel, table=True):
     email: str = Field(unique=True, index=True)
     hashed_password: str
     is_active: bool = Field(default=True)
+
+    # When the user was created
+    created_at: datetime = Field(default=sa_func.now(), nullable=False)
 
     # The foreign key to the 'role' table
     role_id: Optional[int] = Field(default=None, foreign_key="role.id")

@@ -13,7 +13,7 @@ from movie_reservation.db.database import initdb
 @asynccontextmanager
 async def lifespan(
     _app: FastAPI,
-):  # pylint: disable=unused-argument, redefined-outer-name
+):
     """
     Lifespan context manager for the FastAPI application.
     """
@@ -25,3 +25,9 @@ async def lifespan(
 
 
 app = FastAPI(lifespan=lifespan)
+
+
+@app.get("/")
+async def health_check():
+    """API Endpoint for health checks"""
+    return {"status": "healthy"}
