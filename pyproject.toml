@@ -1,0 +1,39 @@
+[project]
+name = "movie-reservation"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "sqlmodel",
+    "asyncpg",
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic-settings",
+    "anyio",
+    "httpcore",
+    "httpx",
+    "h11",
+    "starlette",
+    "typer",
+    "python-dotenv",
+    "pydantic>=2.12.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",         # For running tests
+    "black",          # For code formatting
+    "pylint>=3.2.0",  # For code linting (updated for Python 3.13 compatibility)
+    "pre-commit",     # For managing pre-commit hooks
+]
+
+[project.scripts]
+movie-reservation = "movie_reservation:main"
+
+[build-system]
+requires = ["uv_build>=0.8.19,<0.9.0"]
+build-backend = "uv_build"
+
+[tool.isort]
+profile = "black"
