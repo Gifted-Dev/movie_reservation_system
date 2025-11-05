@@ -13,6 +13,9 @@ from src.config import config
 # |---- Create Async Engine ----|
 engine = create_async_engine(config.DATABASE_URL, echo=True)
 
+# Create a configured "Session" class.
+AsyncSessionLocal = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
+
 
 # | --- Create Database Connection ----|
 async def initdb():
@@ -37,7 +40,5 @@ async def get_session() -> AsyncSession:
         AsyncSession: An async database session.
     """
 
-    async_session = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
-
-    async with async_session() as session:
+    async with AsyncSessionLocal() as session:
         yield session

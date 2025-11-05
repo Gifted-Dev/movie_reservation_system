@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from movie_reservation.api.user import user_router
 from movie_reservation.db.database import initdb
 
 
@@ -31,3 +32,6 @@ app = FastAPI(lifespan=lifespan)
 async def health_check():
     """API Endpoint for health checks"""
     return {"status": "healthy"}
+
+
+app.include_router(user_router, prefix="/users", tags=["users"])

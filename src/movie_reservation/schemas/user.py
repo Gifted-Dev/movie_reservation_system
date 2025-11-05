@@ -1,3 +1,5 @@
+"""Schema to read, create users and roles"""
+
 from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field

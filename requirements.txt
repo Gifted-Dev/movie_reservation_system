@@ -4,3 +4,4 @@ pydantic-settings
 sqlmodel
 sqlalchemy
 asyncpg
+passlib[bcrypt]

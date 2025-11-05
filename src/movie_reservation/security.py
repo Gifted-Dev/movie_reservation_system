@@ -1,10 +1,11 @@
+"""A module for hashing and verifying passwords"""
+
 from passlib.context import CryptContext
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 
 def get_password_hash(password: str) -> str:
-    """A function to get the password hash"""
     hash = pwd_context.hash(password)
     return hash
 
