@@ -1,2 +1,2 @@
-# from movie import Movie
-# from user import Role, User
+from .movie import Movie
+from .user import Role, User

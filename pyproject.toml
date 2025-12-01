@@ -41,3 +41,45 @@ build-backend = "uv_build"
 
 [tool.isort]
 profile = "black"
+
+[tool.ruff]
+line-length = 88
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".hg",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "venv",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # Pyflakes
+    "I",  # isort
+    "C",  # flake8-comprehensions
+    "B",  # flake8-bugbear
+]
+ignore = [
+    "E501",  # Line too long, handled by black
+    "B008",  # Ignore FastAPI Depends in function defaults
+    "B904",  # Ignore bare raise in except clause for now
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
