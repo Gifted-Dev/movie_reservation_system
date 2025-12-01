@@ -18,6 +18,10 @@ dependencies = [
     "typer",
     "python-dotenv",
     "pydantic>=2.12.3",
+    "sqlalchemy>=2.0.44",
+    "passlib[bcrypt]>=1.7.4",
+    "python-jose[cryptography]>=3.5.0",
+    "python-multipart>=0.0.20",
 ]
 
 [project.optional-dependencies]

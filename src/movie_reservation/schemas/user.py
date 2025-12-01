@@ -1,8 +1,24 @@
 """Schema to read, create users and roles"""
 
 from datetime import datetime
+from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, Field
+
+
+class RoleCreate(BaseModel):
+    """A schema to create the role"""
+
+    name: str
+    description: str
+
+
+class RoleRead(BaseModel):
+    """A schema to read the role type"""
+
+    id: int
+    name: str
+    description: str
 
 
 class UserCreate(BaseModel):
@@ -22,19 +38,5 @@ class UserRead(BaseModel):
     username: str
     email: str
     is_active: bool
+    role: Optional[RoleRead] = None
     created_at: datetime
-
-
-class RoleCreate(BaseModel):
-    """A schema to create the role"""
-
-    name: str
-    description: str
-
-
-class RoleRead(BaseModel):
-    """A schema to read the role type"""
-
-    id: int
-    name: str
-    description: str
